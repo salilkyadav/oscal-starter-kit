@@ -8,6 +8,19 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 
 ### Added
 - `make resolve-profile-oscal-cli` to resolve and validate every example profile with oscal-cli.
+- Pinned every Python dependency, including transitive ones, to an exact version with SHA-256 hashes in `requirements.txt`, generated from `requirements.in`. `make setup` and CI install with `--require-hashes`.
+- oscal-cli 3.2.0 validation of all examples and templates, and oscal-cli resolution of every example profile, in CI. CI downloads the pinned release from Maven Central and verifies its SHA-256 checksum.
+- SHA-256 checksums for the vendored schemas (`schemas/v1.2.3/SHA256SUMS`). `scripts/fetch_schemas.sh` now verifies downloads against them before replacing the vendored files.
+- `NOTICE` and `schemas/README.md` attributing the vendored NIST OSCAL JSON schemas as U.S. Government public-domain works.
+- `new_id.py --init-from` options `--keep-refs-from` (extra documents to scan for shared UUIDs) and `--regenerate-all` (restore the previous behavior of replacing every UUID).
+
+### Changed
+- The offline demo resolver keeps the source catalog's group structure, like oscal-cli, instead of flattening grouped controls into a top-level `controls` list. It also indexes controls in nested groups.
+- The resolved catalog's `source-profile` link is now a `#<resource-uuid>` reference to a back-matter resource whose rlink points to the profile relative to the output file, instead of a bare file name.
+- `new_id.py --init-from` now keeps UUIDs that also appear in another document under `examples/` or `templates/`, so copying a linked example no longer breaks cross-document references. Template behavior is unchanged.
+- `scripts/validate.py` now fails with exit code 2 when any requested path does not exist, even if other files validated successfully.
+- Documented that the YAML component definition is a separate, shorter example, and that a real SSP addresses every baseline control and records control origination.
+
 
 ### Fixed
 - Removed the stale `docs/ci/` entry from the README repository map, and changed the README and cheat sheet quick-start commands to use `.venv/bin/python`, because `make setup` installs dependencies only in `.venv`.

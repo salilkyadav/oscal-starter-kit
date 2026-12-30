@@ -20,6 +20,8 @@ Every example in `examples/` models the same fictional system — **PulseNote Cl
   - **OIDC Identity Gateway** (`bbbb0001-1000-4000-8000-000000000001`) → implements `ac-2`, `ac-6`
   - **Audit Log Pipeline** (`bbbb0002-1000-4000-8000-000000000002`) → implements `au-2`, `sc-8`
 - `examples/05-ssp/pulsenote-ssp.json` imports `../02-profile/pulsenote-profile.json`, registers those exact component UUIDs alongside **PulseNote API Runtime** (`bbbb0003-1000-4000-8000-000000000003`), documents implementations for all seven controls selected by the profile, including `pn-ac-1` and `pn-ac-2`, and records `si-2` as `partial`.
+- `examples/04-component-definition/pulsenote-components.yaml` is a **separate, shorter YAML example**, not a YAML rendering of the JSON file: it has its own document UUID and describes only the OIDC Identity Gateway component.
+- The PulseNote SSP covers only the demo profile's seven controls. A real SSP addresses every control in its baseline and records control origination (for example, system-specific, inherited, or shared) for each implementation.
 
 ### Step 3 — Plan, Assess, and Remediate
 - `examples/06-assessment-plan/pulsenote-ap.json` imports `../05-ssp/pulsenote-ssp.json` and schedules three assessment activities targeting the three component UUIDs for `ac-2`, `au-2`, and `si-2`.

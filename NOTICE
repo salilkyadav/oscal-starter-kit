@@ -1,0 +1,17 @@
+OSCAL Starter Kit
+Copyright 2026 Salil Kumar Yadav
+
+This product includes software and documentation developed by Salil Kumar Yadav,
+licensed under the Apache License 2.0 (see LICENSE). Documentation in docs/ and
+README.md is additionally offered under CC BY 4.0 (see LICENSE-DOCS).
+
+Third-party material
+--------------------
+
+NIST OSCAL JSON schemas (schemas/v1.2.3/*.json)
+  Source:  https://github.com/usnistgov/OSCAL/releases/tag/v1.2.3
+  Author:  National Institute of Standards and Technology (NIST), U.S. Department of Commerce
+  Status:  Work of the U.S. Government, not subject to copyright protection in the
+           United States (public domain). The files are redistributed unmodified;
+           SHA-256 checksums are recorded in schemas/v1.2.3/SHA256SUMS.
+  Note:    NIST does not endorse this project.

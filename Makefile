@@ -6,11 +6,11 @@ PYTHON ?= $(shell if [ -x .venv/bin/python ]; then echo .venv/bin/python; else e
 help: ## Show available targets
 	@grep -E '^[a-zA-Z_-]+:.*?## .*$$' $(MAKEFILE_LIST) | awk 'BEGIN {FS = ":.*?## "}; {printf "  \033[36m%-20s\033[0m %s\n", $$1, $$2}'
 
-setup: ## Create a local Python virtual environment and install validation dependencies
+setup: ## Create a local Python virtual environment and install pinned validation dependencies
 	@if command -v uv >/dev/null 2>&1; then \
-		uv venv .venv && uv pip install --python .venv/bin/python -r requirements.txt; \
+		uv venv .venv && uv pip install --python .venv/bin/python --require-hashes -r requirements.txt; \
 	else \
-		python3 -m venv .venv && .venv/bin/pip install -r requirements.txt; \
+		python3 -m venv .venv && .venv/bin/pip install --require-hashes -r requirements.txt; \
 	fi
 
 validate: ## Validate all examples and templates against pinned OSCAL $(OSCAL_VERSION) JSON schemas

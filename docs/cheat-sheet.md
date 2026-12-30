@@ -44,7 +44,7 @@
 ## Starter Kit Commands
 
 ```bash
-make setup            # Create .venv and install jsonschema, PyYAML, regex
+make setup            # Create .venv and install pinned jsonschema, PyYAML, regex (hash-checked)
 make validate         # Validate all examples/ and templates/ against v1.2.3 schemas
 make validate-oscal-cli # Validate all examples and templates (JSON + YAML) with oscal-cli
 make resolve-profile-oscal-cli # Resolve and validate all example profiles with oscal-cli
@@ -60,3 +60,5 @@ make fetch-schemas    # Re-download pinned OSCAL schemas from usnistgov/OSCAL
 .venv/bin/python scripts/new_id.py --init-from templates/component-definition.template.json -o my-component.json
 .venv/bin/python scripts/validate.py my-ssp.json my-component.json
 ```
+
+`--init-from` regenerates UUIDs but keeps UUIDs shared with other documents in `examples/` or `templates/`; add `--regenerate-all` to replace every UUID.

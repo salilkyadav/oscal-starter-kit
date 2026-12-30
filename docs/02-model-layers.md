@@ -52,6 +52,8 @@ An **SSP** describes a concrete system's authorization boundary and how it satis
 - `system-implementation` — `users`, `components` (including a `this-system` component), and `inventory-items`
 - `control-implementation` — `implemented-requirements` mapped `by-components` using component UUIDs
 
+The PulseNote SSP is deliberately small for teaching: it addresses the seven controls selected by the demo profile. A real SSP addresses **every control in its baseline** (for example, every control in the applicable SP 800-53 or FedRAMP baseline, including controls inherited from providers or marked not applicable) and records **control origination** for each implementation, such as system-specific, inherited, or shared.
+
 ---
 
 ## Layer 3: Assessment Layer

@@ -4,7 +4,8 @@ Even experienced GRC engineers hit the same handful of schema and tooling traps 
 
 ## 1. Invalid UUID Versions
 OSCAL's `UUIDDatatype` regex enforces **RFC 4122 Version 4 or Version 5 UUIDs** (the 13th hex digit must be `4` or `5`, and the 17th must be `8`, `9`, `a`, or `b`). Made-up strings like `12345678-1234-1234-1234-123456789012` fail validation.
-- **Fix:** Always generate UUIDs with `make new-id` or `python3 scripts/new_id.py`.
+- **Fix:** Always generate UUIDs with `make new-id` or `.venv/bin/python scripts/new_id.py`.
+- **Cross-document UUIDs:** `.venv/bin/python scripts/new_id.py --init-from <file> -o <new-file>` regenerates the UUIDs in a file, but by default keeps any UUID that also appears in another document under `examples/` or `templates/` (or a path given with `--keep-refs-from`), so links between documents survive. Pass `--regenerate-all` to replace every UUID, including shared ones. See the README for details.
 
 ## 2. Timestamps Missing a Timezone Offset
 Fields like `metadata.last-modified`, `collected`, `start`, `end`, and `deadline` require **RFC 3339 date-time with timezone** (e.g., `2026-12-30T12:00:00Z` or `+05:30`). Bare dates (`2026-12-30`) or naive timestamps (`2026-12-30T12:00:00`) fail validation.

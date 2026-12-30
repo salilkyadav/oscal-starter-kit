@@ -34,6 +34,14 @@ make setup
 
 *(Requires Python 3.10+ and `make`; uses `uv` if installed, otherwise standard `venv` + `pip`.)*
 
+Dependencies are pinned to exact versions with SHA-256 hashes in `requirements.txt`, which is generated from the direct dependencies in `requirements.in`:
+
+```bash
+uv pip compile requirements.in --python-version 3.10 --generate-hashes -o requirements.txt --annotation-style line
+```
+
+`make setup` and CI install with `--require-hashes`, so an install fails if a downloaded package does not match its recorded hash.
+
 ### 2. Validate every example and template against OSCAL v1.2.3
 
 ```bash
@@ -48,12 +56,20 @@ make resolve-profile
 
 This resolves `examples/02-profile/custom-profile.json` against `examples/01-catalog/custom-catalog.json`, applies parameter values and control alterations, writes `resolved/custom-resolved-catalog.json`, and validates the output against `oscal_catalog_schema.json`.
 
+The demo resolver keeps the source catalog's groups, as oscal-cli does, and drops groups with no selected controls. It records each parameter value on the parameter itself and leaves `{{ insert: param, ... }}` placeholders in prose unchanged, which is also what oscal-cli does. The resolved catalog's `source-profile` link is a `#<resource-uuid>` reference to a `back-matter` resource whose `rlink` points back to the profile, relative to the output file. It is a teaching tool: for chained profiles, merge rules, or production use, resolve profiles with oscal-cli or compliance-trestle.
+
 ### 4. Bootstrap your own SSP or Component Definition
 
 ```bash
 .venv/bin/python scripts/new_id.py --init-from templates/ssp.template.json -o my-ssp.json
 .venv/bin/python scripts/validate.py my-ssp.json
 ```
+
+`--init-from` gives every UUID in the file a fresh value, using the same new UUID wherever the old one appeared, so references inside the file stay consistent. "
+"By default it keeps any UUID that also appears in another document under `examples/` or `templates/` (or in a file or directory named with `--keep-refs-from`), because that UUID links documents together. "
+"For example, copying `examples/05-ssp/pulsenote-ssp.json` keeps the component UUIDs shared with the component definition, assessment plan, and assessment results. "
+"Use `--regenerate-all` to replace every UUID. The templates use placeholder UUIDs that no other file shares, so both modes produce the same result for them. "
+"When you copy a linked example and want a fully independent set of documents, copy every related document and update the shared UUIDs together.
 
 ---
 
@@ -99,6 +115,8 @@ make validate-oscal-cli
 make resolve-profile-oscal-cli
 ```
 
+CI runs both targets on every push and pull request with oscal-cli 3.2.0, downloaded from Maven Central and checked against a pinned SHA-256 checksum.
+
 These targets need network access to read the NIST SP 800-53 Rev 5 catalog referenced by the main PulseNote profile. Alternatively, resolve a single profile directly:
 
 ```bash
@@ -121,16 +139,18 @@ oscal-starter-kit/
 │   ├── 01-catalog/                    # Custom catalog (JSON + YAML)
 │   ├── 02-profile/                    # SP 800-53 Rev 5 + custom profile & offline demo
 │   ├── 03-mapping/                    # OSCAL v1.2 mapping-collection crosswalk
-│   ├── 04-component-definition/       # Reusable OIDC & Audit Log components (JSON + YAML)
+│   ├── 04-component-definition/       # Reusable components (JSON); YAML is a separate, shorter example
 │   ├── 05-ssp/                        # PulseNote System Security Plan
 │   ├── 06-assessment-plan/            # Q1 Assessment Plan
 │   ├── 07-assessment-results/         # Observations, findings (satisfied/not-satisfied), risks
 │   └── 08-poam/                       # Remediation plan & milestones for SI-2
 ├── templates/                         # Schema-valid starter templates (SSP & Component Def)
-├── schemas/v1.2.3/                    # Pinned official NIST OSCAL v1.2.3 JSON schemas
+├── schemas/                           # Pinned official NIST OSCAL v1.2.3 JSON schemas, checksums & attribution
 ├── scripts/                           # Validator, profile resolver, UUID/timestamp helper, schema fetcher
 ├── Makefile                           # Common tasks (setup, validate, resolve-profile, new-id)
-└── requirements.txt                   # Python validation dependencies
+├── requirements.in                    # Direct Python dependencies (input for pinning)
+├── requirements.txt                   # Pinned Python dependencies with SHA-256 hashes
+└── NOTICE                             # Attribution for the vendored NIST schemas (public domain)
 ```
 
 ---
@@ -156,4 +176,4 @@ Maintained by **Salil Kumar Yadav** ([@salilkyadav](https://github.com/salilkyad
 
 - **Code, scripts, templates, and examples:** [Apache License 2.0](./LICENSE)
 - **Documentation (`docs/` and `README.md`):** [Creative Commons Attribution 4.0 International (CC BY 4.0)](./LICENSE-DOCS)
-- **Vendored NIST OSCAL JSON schemas (`schemas/v1.2.3/`):** Public domain works of the U.S. Government (NIST).
+- **Vendored NIST OSCAL JSON schemas (`schemas/v1.2.3/`):** Public domain works of the U.S. Government (NIST). See [`NOTICE`](./NOTICE) and [`schemas/README.md`](./schemas/README.md).

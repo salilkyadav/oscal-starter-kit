@@ -21,7 +21,7 @@ OSCAL models are defined using NIST's **Metaschema** framework. From one canonic
 - **XML Schemas (XSD)** — for XML-first toolchains.
 - **Converters (XSLT / oscal-cli)** — lossless conversion between XML, JSON, and YAML.
 
-> **Tip:** JSON is the most widely supported interchange format across OSCAL tools. YAML is great for human-authored Git diffs (see `examples/01-catalog/custom-catalog.yaml` and `examples/04-component-definition/pulsenote-components.yaml`) and validates against the exact same JSON Schema once parsed.
+> **Tip:** JSON is the most widely supported interchange format across OSCAL tools. YAML is great for human-authored Git diffs (see `examples/01-catalog/custom-catalog.yaml`, the YAML rendering of the JSON catalog, and `examples/04-component-definition/pulsenote-components.yaml`, a separate, shorter YAML example that describes only the OIDC Identity Gateway component) and validates against the exact same JSON Schema once parsed.
 
 ## Who Uses OSCAL?
 

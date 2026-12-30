@@ -63,8 +63,10 @@ def detect_root_key(doc: Any) -> str | None:
     return None
 
 
-def collect_files(targets: list[Path]) -> list[Path]:
+def collect_files(targets: list[Path]) -> tuple[list[Path], list[Path]]:
+    """Return (files to validate, requested paths that do not exist)."""
     files: list[Path] = []
+    missing: list[Path] = []
     for target in targets:
         if target.is_file():
             if target.suffix.lower() in SUPPORTED_SUFFIXES:
@@ -74,8 +76,9 @@ def collect_files(targets: list[Path]) -> list[Path]:
                 if p.is_file() and p.suffix.lower() in SUPPORTED_SUFFIXES:
                     files.append(p)
         else:
-            print(f"[WARN] Path not found: {target}", file=sys.stderr)
-    return files
+            print(f"[ERROR] Path not found: {target}", file=sys.stderr)
+            missing.append(target)
+    return files, missing
 
 
 def main() -> int:
@@ -116,7 +119,13 @@ def main() -> int:
 
     repo_root = Path(__file__).resolve().parent.parent
     targets = [Path(p) for p in args.paths]
-    files = collect_files(targets)
+    files, missing = collect_files(targets)
+    if missing:
+        print(
+            f"[ERROR] {len(missing)} requested path(s) not found; refusing to report success.",
+            file=sys.stderr,
+        )
+        return 2
     if not files:
         print("[ERROR] No JSON/YAML files found to validate.", file=sys.stderr)
         return 2
