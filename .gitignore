@@ -1,6 +1,7 @@
 # Python virtual environments & caches
 .venv/
 venv/
+.venv-trestle/
 __pycache__/
 *.py[cod]
 .pytest_cache/
@@ -14,3 +15,6 @@ resolved/
 Thumbs.db
 .vscode/
 .idea/
+
+# Optional compliance-trestle workspace
+my-trestle-workspace/

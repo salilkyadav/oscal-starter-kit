@@ -12,7 +12,7 @@ Every example in `examples/` models the same fictional system — **PulseNote Cl
 
 ### Step 1 — Define & Select Controls
 - `examples/01-catalog/custom-catalog.json` defines three internal controls (`pn-ac-1`, `pn-ac-2`, `pn-au-1`).
-- `examples/02-profile/pulsenote-profile.json` imports five controls (`ac-2`, `ac-6`, `au-2`, `sc-8`, `si-2`) from the official **NIST SP 800-53 Rev 5** catalog (via `back-matter` resource `#99999999-8005-4305-8005-000000000001`) plus `pn-ac-1` and `pn-ac-2` from the custom catalog. It also sets `si-02_odp.01` to *"14 days for critical vulnerabilities and 30 days for high vulnerabilities"*.
+- `examples/02-profile/pulsenote-profile.json` imports five controls (`ac-2`, `ac-6`, `au-2`, `sc-8`, `si-2`) from the official **NIST SP 800-53 Rev 5** catalog (via `back-matter` resource `#99999999-8005-4305-8005-000000000001`) plus `pn-ac-1` and `pn-ac-2` from the custom catalog. It also sets `si-02_odp` to *"14 days for critical vulnerabilities and 30 days for high vulnerabilities"*.
 - `examples/03-mapping/custom-to-sp800-53-mapping.json` maps `pn-ac-1`, `pn-ac-2`, and `pn-au-1` to `ac-2`, `ac-6`, and `au-2`.
 
 ### Step 2 — Document Components & the System

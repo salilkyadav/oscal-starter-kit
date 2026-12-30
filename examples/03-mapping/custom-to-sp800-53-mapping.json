@@ -27,7 +27,7 @@
           ]
         }
       ],
-      "remarks": "Demonstrates the OSCAL v1.2 mapping-collection model by cross-walking PulseNote internal controls to NIST SP 800-53 Rev 5."
+      "remarks": "Demonstrates the OSCAL v1.2 mapping-collection model by cross-walking PulseNote internal controls to NIST SP 800-53 Rev 5. Access control and audit mappings are grouped separately. Using two entries also keeps this example compatible with oscal-cli 3.2.0, whose bundled OSCAL 1.2.1 schema does not accept a mappings array containing exactly one entry."
     },
     "provenance": {
       "method": "human",
@@ -80,7 +80,21 @@
               }
             ],
             "remarks": "Periodic privileged access recertification supports AC-6 least privilege."
-          },
+          }
+        ],
+        "remarks": "Access control mappings."
+      },
+      {
+        "uuid": "33333333-3333-4333-8333-333333333314",
+        "source-resource": {
+          "type": "catalog",
+          "href": "../01-catalog/custom-catalog.json"
+        },
+        "target-resource": {
+          "type": "catalog",
+          "href": "https://raw.githubusercontent.com/usnistgov/oscal-content/v1.6.0/nist.gov/SP800-53/rev5/json/NIST_SP-800-53_rev5_catalog.json"
+        },
+        "maps": [
           {
             "uuid": "33333333-3333-4333-8333-333333333313",
             "relationship": "intersects-with",
@@ -98,7 +112,8 @@
             ],
             "remarks": "Structured immutable audit logging overlaps with SP 800-53 AU-2 event logging requirements."
           }
-        ]
+        ],
+        "remarks": "Audit and logging mappings."
       }
     ]
   }

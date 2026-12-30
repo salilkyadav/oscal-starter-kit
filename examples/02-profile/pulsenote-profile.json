@@ -62,13 +62,13 @@
     "modify": {
       "set-parameters": [
         {
-          "param-id": "ac-02_odp.01",
+          "param-id": "ac-02_odp.10",
           "values": [
             "quarterly (every 90 days)"
           ]
         },
         {
-          "param-id": "si-02_odp.01",
+          "param-id": "si-02_odp",
           "values": [
             "14 days for critical vulnerabilities and 30 days for high vulnerabilities"
           ]

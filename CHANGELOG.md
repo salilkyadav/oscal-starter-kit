@@ -4,6 +4,18 @@ All notable changes to this project will be documented in this file.
 
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [Unreleased]
+
+### Added
+- `make resolve-profile-oscal-cli` to resolve and validate every example profile with oscal-cli.
+
+### Fixed
+- Corrected the SI-02 parameter ID and moved the quarterly AC-02 review value to the account-review parameter in the PulseNote profile.
+- Replaced the SSP template's nonexistent profile placeholder with an existing profile, and preserved that reference when initializing a file from the template.
+- Made `make validate-oscal-cli` include YAML files and fail if any document is invalid.
+- Split the mapping example into access control and audit mappings for compatibility with oscal-cli 3.2.0.
+- Rewrote the compliance-trestle Markdown authoring walkthrough as a complete, runnable sequence.
+
 ## [0.1.0] - 2026-12-30
 
 ### Added

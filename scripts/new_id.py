@@ -13,6 +13,7 @@ from __future__ import annotations
 import argparse
 import datetime as dt
 import json
+import os
 import re
 import uuid
 from pathlib import Path
@@ -62,6 +63,15 @@ def main() -> int:
         doc = json.loads(args.init_from.read_text(encoding="utf-8"))
         mapping: dict[str, str] = {}
         updated = rewrite_uuids_and_timestamps(doc, now, mapping)
+        # Keep a local SSP profile reference valid when the template is copied elsewhere.
+        if isinstance(updated, dict):
+            ssp = updated.get("system-security-plan")
+            imported = ssp.get("import-profile") if isinstance(ssp, dict) else None
+            href = imported.get("href") if isinstance(imported, dict) else None
+            if isinstance(href, str) and not re.match(r"^[A-Za-z][A-Za-z0-9+.-]*:", href) and not href.startswith(("#", "/")):
+                source = (args.init_from.resolve().parent / href).resolve()
+                if source.is_file():
+                    imported["href"] = Path(os.path.relpath(source, args.output.resolve().parent)).as_posix()
         args.output.parent.mkdir(parents=True, exist_ok=True)
         args.output.write_text(json.dumps(updated, indent=2) + "\n", encoding="utf-8")
         print(f"[OK] Created {args.output} ({len(mapping)} UUID(s) regenerated, last-modified={now})")

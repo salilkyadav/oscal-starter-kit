@@ -46,6 +46,8 @@
 ```bash
 make setup            # Create .venv and install jsonschema, PyYAML, regex
 make validate         # Validate all examples/ and templates/ against v1.2.3 schemas
+make validate-oscal-cli # Validate all examples and templates (JSON + YAML) with oscal-cli
+make resolve-profile-oscal-cli # Resolve and validate all example profiles with oscal-cli
 make resolve-profile  # Resolve examples/02-profile/custom-profile.json -> resolved/
 make new-id           # Print a fresh UUIDv4 + RFC 3339 UTC timestamp
 make fetch-schemas    # Re-download pinned OSCAL schemas from usnistgov/OSCAL

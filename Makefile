@@ -1,4 +1,4 @@
-.PHONY: help setup validate validate-oscal-cli resolve-profile new-id fetch-schemas clean
+.PHONY: help setup validate validate-oscal-cli resolve-profile-oscal-cli resolve-profile new-id fetch-schemas clean
 
 OSCAL_VERSION ?= v1.2.3
 PYTHON ?= $(shell if [ -x .venv/bin/python ]; then echo .venv/bin/python; else echo python3; fi)
@@ -16,12 +16,12 @@ setup: ## Create a local Python virtual environment and install validation depen
 validate: ## Validate all examples and templates against pinned OSCAL $(OSCAL_VERSION) JSON schemas
 	$(PYTHON) scripts/validate.py --strict-version --schema-dir schemas/$(OSCAL_VERSION) examples templates
 
-validate-oscal-cli: ## Validate examples using NIST oscal-cli (requires oscal-cli on PATH)
-	@command -v oscal-cli >/dev/null 2>&1 || { echo "oscal-cli not found on PATH. See https://github.com/metaschema-framework/oscal-cli"; exit 1; }
-	@for f in examples/*/*.json templates/*.json; do \
-		echo "oscal-cli validate $$f"; \
-		oscal-cli validate "$$f"; \
-	done
+validate-oscal-cli: ## Validate all JSON and YAML examples and templates with oscal-cli
+	$(PYTHON) scripts/oscal_cli.py validate
+
+resolve-profile-oscal-cli: ## Resolve every example profile with oscal-cli and validate the results
+	$(PYTHON) scripts/oscal_cli.py resolve
+	$(PYTHON) scripts/validate.py --schema-dir schemas/$(OSCAL_VERSION) resolved/custom-profile.oscal-cli.json resolved/pulsenote-profile.oscal-cli.json
 
 resolve-profile: ## Resolve examples/02-profile/custom-profile.json and validate the resolved catalog
 	$(PYTHON) scripts/resolve_profile.py examples/02-profile/custom-profile.json -o resolved/custom-resolved-catalog.json

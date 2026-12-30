@@ -32,7 +32,14 @@ In NIST's official SP 800-53 Rev 5 OSCAL catalog, control IDs are **lowercase** 
 
 ## 8. Treating a Profile as a Resolved Catalog
 A Profile only contains *instructions* (`imports`, `modify`). Downstream tools that need full control prose and substituted parameters require **profile resolution**.
-- **Fix:** Test resolution early with `make resolve-profile` (for learning) or `oscal-cli profile resolve` / `compliance-trestle` (for production).
+- **Fix:** Test resolution early with `make resolve-profile` (for learning) or `oscal-cli resolve-profile` / `compliance-trestle` (for production).
+
+## 9. Incorrect Parameter Identifiers
+A Profile can pass JSON Schema validation while setting a parameter that does not exist in the imported catalog. For example, SI-02 (Flaw Remediation) defines `si-02_odp`, not `si-02_odp.01`. Parameter numbers are also not interchangeable: in AC-02, `ac-02_odp.01` is the prerequisite for group and role membership, while `ac-02_odp.10` is the account review frequency.
+- **Fix:** Look up each parameter ID and its statement in the imported catalog, then run `make resolve-profile-oscal-cli`.
+
+## 10. Tool Differences for Mapping Collections
+OSCAL 1.2.3 requires `mapping-collection.mappings` to be an array. The older OSCAL 1.2.1 schema bundled with oscal-cli 3.2.0 rejects an array containing exactly one mapping. The example mapping separates access control and audit mappings into two entries so that both tools accept it. Use `make validate` to check against the OSCAL release pinned by this repository.
 
 ---
 

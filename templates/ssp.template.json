@@ -31,10 +31,10 @@
           ]
         }
       ],
-      "remarks": "Starter template. Run 'python3 scripts/new_id.py --init-from templates/ssp.template.json -o my-ssp.json' to regenerate all UUIDs and timestamps."
+      "remarks": "Starter template. Run 'python3 scripts/new_id.py --init-from templates/ssp.template.json -o my-ssp.json' to regenerate all UUIDs and timestamps. The import-profile field initially points to the example PulseNote profile relative to the templates directory; replace it with your own profile."
     },
     "import-profile": {
-      "href": "TODO-path-or-url-to-your-profile.json"
+      "href": "../examples/02-profile/pulsenote-profile.json"
     },
     "system-characteristics": {
       "system-ids": [

@@ -90,6 +90,22 @@ flowchart LR
 
 ---
 
+## Additional Validation with oscal-cli
+
+[oscal-cli](https://github.com/metaschema-framework/oscal-cli) checks OSCAL constraints in addition to the schema. Install it following its README (requires Java 11 or later) and add it to your `PATH`. Tested with oscal-cli 3.2.0.
+
+```bash
+make validate-oscal-cli
+make resolve-profile-oscal-cli
+```
+
+These targets need network access to read the NIST SP 800-53 Rev 5 catalog referenced by the main PulseNote profile. Alternatively, resolve a single profile directly:
+
+```bash
+mkdir -p resolved
+oscal-cli resolve-profile --to=JSON --overwrite --pretty-print examples/02-profile/custom-profile.json resolved/custom-profile.oscal-cli.json
+```
+
 ## Repository Map
 
 ```text
