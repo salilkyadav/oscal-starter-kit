@@ -25,4 +25,4 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 - Vendored official NIST OSCAL `v1.2.3` JSON schemas (`schemas/v1.2.3/`) and `scripts/fetch_schemas.sh`.
 - Strict JSON/YAML validator (`scripts/validate.py`) with Unicode `\p{...}` regex support, offline profile resolver demo (`scripts/resolve_profile.py`), and UUID/timestamp + template bootstrap helper (`scripts/new_id.py`).
 - Schema-valid starter templates for SSP and Component Definition (`templates/`).
-- 4-part guided learning path, 1-page cheat sheet, optional `compliance-trestle` quick start, and ready-to-enable GitHub Actions CI workflow (`docs/ci/validate.yml`).
+- 4-part guided learning path, 1-page cheat sheet, optional `compliance-trestle` quick start, and GitHub Actions CI workflow (`.github/workflows/validate.yml`).
