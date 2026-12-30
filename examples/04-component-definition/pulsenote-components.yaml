@@ -1,0 +1,36 @@
+# YAML representation of the OIDC Identity Gateway component definition.
+# Teams often author Component Definitions in YAML for readability in Git PRs,
+# then validate them directly against the OSCAL JSON schema.
+component-definition:
+  uuid: "44444444-4444-4444-8444-444444444402"
+  metadata:
+    title: "PulseNote OIDC Identity Gateway Component (YAML Example)"
+    last-modified: "2026-12-30T12:00:00Z"
+    version: "1.0.0"
+    oscal-version: "1.2.3"
+    parties:
+      - uuid: "aaaa0001-1000-4000-8000-000000000001"
+        type: organization
+        name: "Example Cloud Labs"
+  components:
+    - uuid: "bbbb0001-1000-4000-8000-000000000001"
+      type: software
+      title: "OIDC Identity Gateway"
+      description: >-
+        Centralized authentication and role-based access proxy enforcing OIDC SSO,
+        WebAuthn MFA, and short-lived JWT tokens.
+      control-implementations:
+        - uuid: "44444444-4444-4444-8444-444444444431"
+          source: "../02-profile/pulsenote-profile.json"
+          description: "Access control requirements implemented by the OIDC Identity Gateway."
+          implemented-requirements:
+            - uuid: "44444444-4444-4444-8444-444444444432"
+              control-id: ac-2
+              description: >-
+                Accounts are provisioned via SCIM and recertified quarterly; inactive
+                sessions expire after 8 hours.
+            - uuid: "44444444-4444-4444-8444-444444444433"
+              control-id: ac-6
+              description: >-
+                Least-privilege RBAC scopes are verified on every API request before
+                business logic executes.

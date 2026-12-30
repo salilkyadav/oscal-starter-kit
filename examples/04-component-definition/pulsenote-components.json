@@ -1,0 +1,81 @@
+{
+  "component-definition": {
+    "uuid": "44444444-4444-4444-8444-444444444401",
+    "metadata": {
+      "title": "PulseNote Reusable Security Components",
+      "last-modified": "2026-12-30T12:00:00Z",
+      "version": "1.0.0",
+      "oscal-version": "1.2.3",
+      "parties": [
+        {
+          "uuid": "aaaa0001-1000-4000-8000-000000000001",
+          "type": "organization",
+          "name": "Example Cloud Labs"
+        }
+      ],
+      "remarks": "Reusable component definitions describing how shared PulseNote building blocks implement controls from the baseline profile."
+    },
+    "components": [
+      {
+        "uuid": "bbbb0001-1000-4000-8000-000000000001",
+        "type": "software",
+        "title": "OIDC Identity Gateway",
+        "description": "Centralized authentication and role-based access proxy enforcing OIDC SSO, WebAuthn MFA, and short-lived JWT tokens.",
+        "purpose": "Enforces user authentication, least privilege RBAC, and automated account lifecycle.",
+        "responsible-roles": [
+          {
+            "role-id": "provider",
+            "party-uuids": [
+              "aaaa0001-1000-4000-8000-000000000001"
+            ]
+          }
+        ],
+        "control-implementations": [
+          {
+            "uuid": "44444444-4444-4444-8444-444444444411",
+            "source": "../02-profile/pulsenote-profile.json",
+            "description": "Access control requirements implemented by the OIDC Identity Gateway.",
+            "implemented-requirements": [
+              {
+                "uuid": "44444444-4444-4444-8444-444444444412",
+                "control-id": "ac-2",
+                "description": "User accounts are provisioned via SCIM from the corporate IdP and disabled automatically upon offboarding; privileged group memberships are recertified every 90 days."
+              },
+              {
+                "uuid": "44444444-4444-4444-8444-444444444413",
+                "control-id": "ac-6",
+                "description": "API routes enforce least-privilege RBAC scopes embedded in signed JWTs; administrative endpoints require a dedicated admin role and step-up MFA."
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "uuid": "bbbb0002-1000-4000-8000-000000000002",
+        "type": "service",
+        "title": "Audit Log Pipeline",
+        "description": "Structured JSON log collector shipping authentication and administrative events over TLS 1.3 to a WORM-protected archive bucket.",
+        "purpose": "Provides tamper-evident security audit logs and encrypted log transport.",
+        "control-implementations": [
+          {
+            "uuid": "44444444-4444-4444-8444-444444444421",
+            "source": "../02-profile/pulsenote-profile.json",
+            "description": "Audit and transmission confidentiality controls implemented by the Audit Log Pipeline.",
+            "implemented-requirements": [
+              {
+                "uuid": "44444444-4444-4444-8444-444444444422",
+                "control-id": "au-2",
+                "description": "Captures login success/failure, role changes, API key creation, and configuration updates with UTC timestamps and actor IDs."
+              },
+              {
+                "uuid": "44444444-4444-4444-8444-444444444423",
+                "control-id": "sc-8",
+                "description": "All log shipping and API ingress channels enforce TLS 1.3 with automated certificate rotation."
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  }
+}

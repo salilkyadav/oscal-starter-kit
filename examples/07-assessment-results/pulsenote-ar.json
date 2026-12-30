@@ -1,0 +1,225 @@
+{
+  "assessment-results": {
+    "uuid": "77777777-7777-4777-8777-777777777701",
+    "metadata": {
+      "title": "PulseNote Cloud API — Q1 Security Assessment Results",
+      "last-modified": "2026-12-30T12:00:00Z",
+      "version": "1.0.0",
+      "oscal-version": "1.2.3",
+      "roles": [
+        {
+          "id": "assessor",
+          "title": "Lead Security Assessor"
+        }
+      ],
+      "parties": [
+        {
+          "uuid": "aaaa0002-1000-4000-8000-000000000002",
+          "type": "organization",
+          "name": "Independent Assurance Team"
+        }
+      ],
+      "responsible-parties": [
+        {
+          "role-id": "assessor",
+          "party-uuids": [
+            "aaaa0002-1000-4000-8000-000000000002"
+          ]
+        }
+      ]
+    },
+    "import-ap": {
+      "href": "../06-assessment-plan/pulsenote-ap.json"
+    },
+    "results": [
+      {
+        "uuid": "77777777-7777-4777-8777-777777777710",
+        "title": "Q1 Assessment Execution Results",
+        "description": "Summary of observations, findings, and identified risks from the Q1 assessment of PulseNote Cloud API.",
+        "start": "2026-12-15T09:00:00Z",
+        "end": "2026-12-22T16:30:00Z",
+        "reviewed-controls": {
+          "control-selections": [
+            {
+              "include-controls": [
+                {
+                  "control-id": "ac-2"
+                },
+                {
+                  "control-id": "au-2"
+                },
+                {
+                  "control-id": "si-2"
+                }
+              ]
+            }
+          ]
+        },
+        "observations": [
+          {
+            "uuid": "f0010001-1000-4000-8000-000000000001",
+            "title": "OIDC MFA and Quarterly Access Review Verified",
+            "description": "Verified SCIM provisioning logs, WebAuthn MFA policy enforcement, and signed Q4 privileged access recertification ticket.",
+            "methods": [
+              "EXAMINE"
+            ],
+            "types": [
+              "finding"
+            ],
+            "subjects": [
+              {
+                "subject-uuid": "bbbb0001-1000-4000-8000-000000000001",
+                "type": "component"
+              }
+            ],
+            "collected": "2026-12-16T11:00:00Z"
+          },
+          {
+            "uuid": "f0010002-1000-4000-8000-000000000002",
+            "title": "Audit Log WORM Delivery Verified",
+            "description": "Triggered a staging admin role update; structured JSON event arrived in the WORM archive bucket within 4 seconds over TLS 1.3.",
+            "methods": [
+              "TEST"
+            ],
+            "types": [
+              "finding"
+            ],
+            "subjects": [
+              {
+                "subject-uuid": "bbbb0002-1000-4000-8000-000000000002",
+                "type": "component"
+              }
+            ],
+            "collected": "2026-12-18T14:15:00Z"
+          },
+          {
+            "uuid": "f0010003-1000-4000-8000-000000000003",
+            "title": "Container Base Image Exceeded High-Severity Patch SLA",
+            "description": "Nightly scanner report showed two high-severity OS package CVEs in the PulseNote API Runtime base image open for 42 days (exceeding the 30-day SLA).",
+            "methods": [
+              "EXAMINE"
+            ],
+            "types": [
+              "finding"
+            ],
+            "subjects": [
+              {
+                "subject-uuid": "bbbb0003-1000-4000-8000-000000000003",
+                "type": "component"
+              }
+            ],
+            "collected": "2026-12-19T10:30:00Z"
+          }
+        ],
+        "risks": [
+          {
+            "uuid": "f0020001-1000-4000-8000-000000000001",
+            "title": "Delayed Container Base Image Patching",
+            "description": "The PulseNote API Runtime container base image remained unpatched beyond the 30-day high-severity remediation SLA.",
+            "statement": "Unpatched OS packages in production containers increase exposure to known vulnerabilities if an attacker reaches the runtime layer.",
+            "status": "open",
+            "characterizations": [
+              {
+                "facets": [
+                  {
+                    "name": "likelihood",
+                    "system": "https://fedramp.gov/ns/oscal",
+                    "value": "low"
+                  },
+                  {
+                    "name": "impact",
+                    "system": "https://fedramp.gov/ns/oscal",
+                    "value": "moderate"
+                  },
+                  {
+                    "name": "risk",
+                    "system": "https://fedramp.gov/ns/oscal",
+                    "value": "moderate"
+                  }
+                ],
+                "origin": {
+                  "actors": [
+                    {
+                      "type": "party",
+                      "actor-uuid": "aaaa0002-1000-4000-8000-000000000002"
+                    }
+                  ]
+                }
+              }
+            ],
+            "mitigating-factors": [
+              {
+                "uuid": "f0020001-1000-4000-8000-000000000011",
+                "description": "Container runs as a non-root read-only filesystem behind the OIDC Identity Gateway with egress network policies."
+              }
+            ],
+            "deadline": "2027-01-31T23:59:59Z",
+            "related-observations": [
+              {
+                "observation-uuid": "f0010003-1000-4000-8000-000000000003"
+              }
+            ]
+          }
+        ],
+        "findings": [
+          {
+            "uuid": "f0030001-1000-4000-8000-000000000001",
+            "title": "AC-2 Account Management — Satisfied",
+            "description": "SCIM lifecycle automation, MFA, and quarterly reviews are operating effectively.",
+            "target": {
+              "type": "objective-id",
+              "target-id": "ac-2_obj",
+              "status": {
+                "state": "satisfied"
+              }
+            },
+            "related-observations": [
+              {
+                "observation-uuid": "f0010001-1000-4000-8000-000000000001"
+              }
+            ]
+          },
+          {
+            "uuid": "f0030002-1000-4000-8000-000000000002",
+            "title": "AU-2 Event Logging — Satisfied",
+            "description": "Structured security events are captured and archived immutably.",
+            "target": {
+              "type": "objective-id",
+              "target-id": "au-2_obj",
+              "status": {
+                "state": "satisfied"
+              }
+            },
+            "related-observations": [
+              {
+                "observation-uuid": "f0010002-1000-4000-8000-000000000002"
+              }
+            ]
+          },
+          {
+            "uuid": "f0030003-1000-4000-8000-000000000003",
+            "title": "SI-2 Flaw Remediation — Not Satisfied",
+            "description": "Container base image patching exceeded the 30-day high-severity remediation SLA; tracked as an open risk for POA&M remediation.",
+            "target": {
+              "type": "objective-id",
+              "target-id": "si-2_obj",
+              "status": {
+                "state": "not-satisfied"
+              }
+            },
+            "related-observations": [
+              {
+                "observation-uuid": "f0010003-1000-4000-8000-000000000003"
+              }
+            ],
+            "related-risks": [
+              {
+                "risk-uuid": "f0020001-1000-4000-8000-000000000001"
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  }
+}

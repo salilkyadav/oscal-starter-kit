@@ -1,0 +1,29 @@
+name: Validate OSCAL Artifacts
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Install validation dependencies
+        run: pip install -r requirements.txt
+
+      - name: Validate all examples and templates against OSCAL v1.2.3 schemas
+        run: python3 scripts/validate.py --strict-version --schema-dir schemas/v1.2.3 examples templates
+
+      - name: Test offline profile resolution and validate resolved catalog
+        run: |
+          python3 scripts/resolve_profile.py examples/02-profile/custom-profile.json -o resolved/custom-resolved-catalog.json
+          python3 scripts/validate.py --strict-version --schema-dir schemas/v1.2.3 resolved/custom-resolved-catalog.json

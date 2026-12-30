@@ -1,0 +1,118 @@
+{
+  "profile": {
+    "uuid": "22222222-2222-4222-8222-222222222201",
+    "metadata": {
+      "title": "PulseNote Cloud API Security Baseline Profile",
+      "last-modified": "2026-12-30T12:00:00Z",
+      "version": "1.0.0",
+      "oscal-version": "1.2.3",
+      "roles": [
+        {
+          "id": "author",
+          "title": "Profile Author"
+        }
+      ],
+      "parties": [
+        {
+          "uuid": "aaaa0001-1000-4000-8000-000000000001",
+          "type": "organization",
+          "name": "Example Cloud Labs"
+        }
+      ],
+      "responsible-parties": [
+        {
+          "role-id": "author",
+          "party-uuids": [
+            "aaaa0001-1000-4000-8000-000000000001"
+          ]
+        }
+      ],
+      "remarks": "Selects five core NIST SP 800-53 Rev 5 controls and two internal PulseNote controls, tailors parameters, and adds system-specific guidance."
+    },
+    "imports": [
+      {
+        "href": "#99999999-8005-4305-8005-000000000001",
+        "include-controls": [
+          {
+            "with-ids": [
+              "ac-2",
+              "ac-6",
+              "au-2",
+              "sc-8",
+              "si-2"
+            ]
+          }
+        ]
+      },
+      {
+        "href": "../01-catalog/custom-catalog.json",
+        "include-controls": [
+          {
+            "with-ids": [
+              "pn-ac-1",
+              "pn-ac-2"
+            ]
+          }
+        ]
+      }
+    ],
+    "merge": {
+      "as-is": true
+    },
+    "modify": {
+      "set-parameters": [
+        {
+          "param-id": "ac-02_odp.01",
+          "values": [
+            "quarterly (every 90 days)"
+          ]
+        },
+        {
+          "param-id": "si-02_odp.01",
+          "values": [
+            "14 days for critical vulnerabilities and 30 days for high vulnerabilities"
+          ]
+        },
+        {
+          "param-id": "pn-ac-2_prm_1",
+          "values": [
+            "every 90 days"
+          ]
+        }
+      ],
+      "alters": [
+        {
+          "control-id": "ac-2",
+          "adds": [
+            {
+              "position": "ending",
+              "parts": [
+                {
+                  "id": "ac-2_pulsenote_gdn",
+                  "name": "guidance",
+                  "title": "PulseNote Tailoring Guidance",
+                  "prose": "Provision and deprovision PulseNote Cloud API accounts exclusively via SCIM-backed OIDC group sync."
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    "back-matter": {
+      "resources": [
+        {
+          "uuid": "99999999-8005-4305-8005-000000000001",
+          "title": "NIST SP 800-53 Revision 5 Control Catalog (OSCAL Content v1.6.0)",
+          "description": "Official public-domain NIST SP 800-53 Rev 5 catalog published in usnistgov/oscal-content.",
+          "rlinks": [
+            {
+              "href": "https://raw.githubusercontent.com/usnistgov/oscal-content/v1.6.0/nist.gov/SP800-53/rev5/json/NIST_SP-800-53_rev5_catalog.json",
+              "media-type": "application/oscal.catalog+json"
+            }
+          ]
+        }
+      ]
+    }
+  }
+}

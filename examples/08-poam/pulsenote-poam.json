@@ -1,0 +1,120 @@
+{
+  "plan-of-action-and-milestones": {
+    "uuid": "88888888-8888-4888-8888-888888888801",
+    "metadata": {
+      "title": "PulseNote Cloud API — Plan of Action and Milestones (POA&M)",
+      "last-modified": "2026-12-30T12:00:00Z",
+      "version": "1.0.0",
+      "oscal-version": "1.2.3",
+      "roles": [
+        {
+          "id": "system-owner",
+          "title": "System Owner"
+        },
+        {
+          "id": "remediation-owner",
+          "title": "Remediation Owner"
+        }
+      ],
+      "parties": [
+        {
+          "uuid": "aaaa0001-1000-4000-8000-000000000001",
+          "type": "organization",
+          "name": "Example Cloud Labs"
+        }
+      ],
+      "responsible-parties": [
+        {
+          "role-id": "system-owner",
+          "party-uuids": [
+            "aaaa0001-1000-4000-8000-000000000001"
+          ]
+        }
+      ]
+    },
+    "import-ssp": {
+      "href": "../05-ssp/pulsenote-ssp.json"
+    },
+    "system-id": {
+      "identifier-type": "https://ietf.org/rfc/rfc4122",
+      "id": "55555555-5555-4555-8555-555555555599"
+    },
+    "observations": [
+      {
+        "uuid": "f0010003-1000-4000-8000-000000000003",
+        "title": "Container Base Image Exceeded High-Severity Patch SLA",
+        "description": "Carried forward from Q1 Assessment Results: two high-severity OS package CVEs open for 42 days in PulseNote API Runtime.",
+        "methods": [
+          "EXAMINE"
+        ],
+        "collected": "2026-12-19T10:30:00Z"
+      }
+    ],
+    "risks": [
+      {
+        "uuid": "f0020001-1000-4000-8000-000000000001",
+        "title": "Delayed Container Base Image Patching",
+        "description": "PulseNote API Runtime base image exceeded the 30-day high-severity remediation window.",
+        "statement": "Automate weekly distroless base image rebuilds and add a CI merge gate blocking images with high CVEs older than 21 days.",
+        "status": "open",
+        "deadline": "2027-01-31T23:59:59Z",
+        "remediations": [
+          {
+            "uuid": "88888888-8888-4888-8888-888888888820",
+            "lifecycle": "planned",
+            "title": "Automate Base Image Rebuilds and CI SLA Gate",
+            "description": "Enable scheduled Renovate/Dependabot base-image PRs, rebuild on distroless, and enforce a 21-day high-CVE policy check in CI.",
+            "tasks": [
+              {
+                "uuid": "88888888-8888-4888-8888-888888888821",
+                "type": "milestone",
+                "title": "Rebuild PulseNote API Runtime on patched base image",
+                "description": "Upgrade base image and verify zero high/critical CVEs in staging.",
+                "timing": {
+                  "within-date-range": {
+                    "start": "2027-01-05T09:00:00Z",
+                    "end": "2027-01-15T17:00:00Z"
+                  }
+                }
+              },
+              {
+                "uuid": "88888888-8888-4888-8888-888888888822",
+                "type": "milestone",
+                "title": "Enable automated weekly base-image rebuilds and CI SLA gate",
+                "description": "Configure CI policy check to fail builds with high CVEs older than 21 days.",
+                "timing": {
+                  "within-date-range": {
+                    "start": "2027-01-16T09:00:00Z",
+                    "end": "2027-01-31T17:00:00Z"
+                  }
+                }
+              }
+            ]
+          }
+        ],
+        "related-observations": [
+          {
+            "observation-uuid": "f0010003-1000-4000-8000-000000000003"
+          }
+        ]
+      }
+    ],
+    "poam-items": [
+      {
+        "uuid": "88888888-8888-4888-8888-888888888810",
+        "title": "SI-2: Automate Container Base Image Patching",
+        "description": "Remediate overdue high-severity OS package CVEs in PulseNote API Runtime and prevent future SLA breaches via automated rebuilds.",
+        "related-observations": [
+          {
+            "observation-uuid": "f0010003-1000-4000-8000-000000000003"
+          }
+        ],
+        "related-risks": [
+          {
+            "risk-uuid": "f0020001-1000-4000-8000-000000000001"
+          }
+        ]
+      }
+    ]
+  }
+}

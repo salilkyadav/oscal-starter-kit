@@ -1,0 +1,121 @@
+{
+  "system-security-plan": {
+    "uuid": "00000000-0000-4000-8000-000000000101",
+    "metadata": {
+      "title": "TODO: <System Name> — System Security Plan (SSP)",
+      "last-modified": "2026-12-30T12:00:00Z",
+      "version": "0.1.0",
+      "oscal-version": "1.2.3",
+      "roles": [
+        {
+          "id": "system-owner",
+          "title": "System Owner"
+        },
+        {
+          "id": "isso",
+          "title": "Information System Security Officer"
+        }
+      ],
+      "parties": [
+        {
+          "uuid": "00000000-0000-4000-8000-000000000102",
+          "type": "organization",
+          "name": "TODO: <Your Organization Name>"
+        }
+      ],
+      "responsible-parties": [
+        {
+          "role-id": "system-owner",
+          "party-uuids": [
+            "00000000-0000-4000-8000-000000000102"
+          ]
+        }
+      ],
+      "remarks": "Starter template. Run 'python3 scripts/new_id.py --init-from templates/ssp.template.json -o my-ssp.json' to regenerate all UUIDs and timestamps."
+    },
+    "import-profile": {
+      "href": "TODO-path-or-url-to-your-profile.json"
+    },
+    "system-characteristics": {
+      "system-ids": [
+        {
+          "identifier-type": "https://ietf.org/rfc/rfc4122",
+          "id": "00000000-0000-4000-8000-000000000103"
+        }
+      ],
+      "system-name": "TODO: <System Name>",
+      "description": "TODO: Concise architectural summary of the system and its purpose.",
+      "security-sensitivity-level": "moderate",
+      "system-information": {
+        "information-types": [
+          {
+            "uuid": "00000000-0000-4000-8000-000000000104",
+            "title": "TODO: <Primary Information Type>",
+            "description": "TODO: Describe the data processed, stored, or transmitted.",
+            "confidentiality-impact": {
+              "base": "fips-199-moderate"
+            },
+            "integrity-impact": {
+              "base": "fips-199-moderate"
+            },
+            "availability-impact": {
+              "base": "fips-199-low"
+            }
+          }
+        ]
+      },
+      "security-impact-level": {
+        "security-objective-confidentiality": "fips-199-moderate",
+        "security-objective-integrity": "fips-199-moderate",
+        "security-objective-availability": "fips-199-low"
+      },
+      "status": {
+        "state": "under-development"
+      },
+      "authorization-boundary": {
+        "description": "TODO: Define what is inside and outside the authorization boundary."
+      }
+    },
+    "system-implementation": {
+      "users": [
+        {
+          "uuid": "00000000-0000-4000-8000-000000000105",
+          "title": "TODO: <Primary System Role>",
+          "role-ids": [
+            "system-owner"
+          ]
+        }
+      ],
+      "components": [
+        {
+          "uuid": "00000000-0000-4000-8000-000000000106",
+          "type": "this-system",
+          "title": "TODO: <System Name> (System Boundary)",
+          "description": "The system represented by this SSP.",
+          "status": {
+            "state": "under-development"
+          }
+        }
+      ]
+    },
+    "control-implementation": {
+      "description": "TODO: Summary of how baseline controls are implemented across system components.",
+      "implemented-requirements": [
+        {
+          "uuid": "00000000-0000-4000-8000-000000000107",
+          "control-id": "ac-2",
+          "by-components": [
+            {
+              "component-uuid": "00000000-0000-4000-8000-000000000106",
+              "uuid": "00000000-0000-4000-8000-000000000108",
+              "description": "TODO: Describe how AC-2 is implemented in your system.",
+              "implementation-status": {
+                "state": "planned"
+              }
+            }
+          ]
+        }
+      ]
+    }
+  }
+}

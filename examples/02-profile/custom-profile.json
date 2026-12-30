@@ -1,0 +1,57 @@
+{
+  "profile": {
+    "uuid": "22222222-2222-4222-8222-222222222202",
+    "metadata": {
+      "title": "PulseNote Offline Demo Profile (Custom Catalog)",
+      "last-modified": "2026-12-30T12:00:00Z",
+      "version": "1.0.0",
+      "oscal-version": "1.2.3",
+      "remarks": "Self-contained profile importing only ../01-catalog/custom-catalog.json so 'make resolve-profile' runs completely offline."
+    },
+    "imports": [
+      {
+        "href": "../01-catalog/custom-catalog.json",
+        "include-controls": [
+          {
+            "with-ids": [
+              "pn-ac-1",
+              "pn-ac-2",
+              "pn-au-1"
+            ]
+          }
+        ]
+      }
+    ],
+    "merge": {
+      "as-is": true
+    },
+    "modify": {
+      "set-parameters": [
+        {
+          "param-id": "pn-ac-2_prm_1",
+          "values": [
+            "every 90 days"
+          ]
+        }
+      ],
+      "alters": [
+        {
+          "control-id": "pn-au-1",
+          "adds": [
+            {
+              "position": "ending",
+              "parts": [
+                {
+                  "id": "pn-au-1_impl_note",
+                  "name": "guidance",
+                  "title": "Storage Requirement",
+                  "prose": "Enable object-lock WORM retention on the central audit log bucket."
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  }
+}

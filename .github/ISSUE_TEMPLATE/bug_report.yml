@@ -1,0 +1,25 @@
+name: Bug report
+description: Report a schema validation failure, broken script, or documentation error
+labels: ["bug"]
+body:
+  - type: textarea
+    id: description
+    attributes:
+      label: What happened?
+      description: Describe the error, failing file, or unexpected output.
+    validations:
+      required: true
+  - type: textarea
+    id: reproduce
+    attributes:
+      label: Steps to reproduce
+      placeholder: |
+        1. Run 'make validate'
+        2. Observe error...
+    validations:
+      required: true
+  - type: input
+    id: environment
+    attributes:
+      label: Environment
+      placeholder: "Python 3.12, OS, OSCAL schema version"

@@ -1,0 +1,42 @@
+{
+  "component-definition": {
+    "uuid": "00000000-0000-4000-8000-000000000001",
+    "metadata": {
+      "title": "TODO: <Component Name> Component Definition",
+      "last-modified": "2026-12-30T12:00:00Z",
+      "version": "0.1.0",
+      "oscal-version": "1.2.3",
+      "parties": [
+        {
+          "uuid": "00000000-0000-4000-8000-000000000002",
+          "type": "organization",
+          "name": "TODO: <Your Organization Name>"
+        }
+      ],
+      "remarks": "Starter template. Run 'python3 scripts/new_id.py --init-from templates/component-definition.template.json -o my-component.json' to regenerate all UUIDs and timestamps."
+    },
+    "components": [
+      {
+        "uuid": "00000000-0000-4000-8000-000000000003",
+        "type": "software",
+        "title": "TODO: <Component Title>",
+        "description": "TODO: Describe what this component does and its security boundary.",
+        "purpose": "TODO: Summarize the security capability this component provides.",
+        "control-implementations": [
+          {
+            "uuid": "00000000-0000-4000-8000-000000000004",
+            "source": "https://raw.githubusercontent.com/usnistgov/oscal-content/v1.6.0/nist.gov/SP800-53/rev5/json/NIST_SP-800-53_rev5_catalog.json",
+            "description": "TODO: Describe which baseline or catalog controls this component implements.",
+            "implemented-requirements": [
+              {
+                "uuid": "00000000-0000-4000-8000-000000000005",
+                "control-id": "ac-2",
+                "description": "TODO: Describe how this component implements the control, including configuration details and evidence sources."
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  }
+}

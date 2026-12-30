@@ -1,0 +1,105 @@
+{
+  "mapping-collection": {
+    "uuid": "33333333-3333-4333-8333-333333333301",
+    "metadata": {
+      "title": "PulseNote Internal Baseline to NIST SP 800-53 Rev 5 Control Mapping",
+      "last-modified": "2026-12-30T12:00:00Z",
+      "version": "1.0.0",
+      "oscal-version": "1.2.3",
+      "roles": [
+        {
+          "id": "author",
+          "title": "Mapping Author"
+        }
+      ],
+      "parties": [
+        {
+          "uuid": "aaaa0001-1000-4000-8000-000000000001",
+          "type": "organization",
+          "name": "Example Cloud Labs"
+        }
+      ],
+      "responsible-parties": [
+        {
+          "role-id": "author",
+          "party-uuids": [
+            "aaaa0001-1000-4000-8000-000000000001"
+          ]
+        }
+      ],
+      "remarks": "Demonstrates the OSCAL v1.2 mapping-collection model by cross-walking PulseNote internal controls to NIST SP 800-53 Rev 5."
+    },
+    "provenance": {
+      "method": "human",
+      "matching-rationale": "functional",
+      "status": "complete",
+      "mapping-description": "Functional crosswalk authored by security governance to align internal PulseNote baseline controls with NIST SP 800-53 Rev 5."
+    },
+    "mappings": [
+      {
+        "uuid": "33333333-3333-4333-8333-333333333310",
+        "source-resource": {
+          "type": "catalog",
+          "href": "../01-catalog/custom-catalog.json"
+        },
+        "target-resource": {
+          "type": "catalog",
+          "href": "https://raw.githubusercontent.com/usnistgov/oscal-content/v1.6.0/nist.gov/SP800-53/rev5/json/NIST_SP-800-53_rev5_catalog.json"
+        },
+        "maps": [
+          {
+            "uuid": "33333333-3333-4333-8333-333333333311",
+            "relationship": "subset-of",
+            "sources": [
+              {
+                "type": "control",
+                "id-ref": "pn-ac-1"
+              }
+            ],
+            "targets": [
+              {
+                "type": "control",
+                "id-ref": "ac-2"
+              }
+            ],
+            "remarks": "Centralized OIDC authentication and MFA partially satisfy SP 800-53 AC-2 account management expectations."
+          },
+          {
+            "uuid": "33333333-3333-4333-8333-333333333312",
+            "relationship": "subset-of",
+            "sources": [
+              {
+                "type": "control",
+                "id-ref": "pn-ac-2"
+              }
+            ],
+            "targets": [
+              {
+                "type": "control",
+                "id-ref": "ac-6"
+              }
+            ],
+            "remarks": "Periodic privileged access recertification supports AC-6 least privilege."
+          },
+          {
+            "uuid": "33333333-3333-4333-8333-333333333313",
+            "relationship": "intersects-with",
+            "sources": [
+              {
+                "type": "control",
+                "id-ref": "pn-au-1"
+              }
+            ],
+            "targets": [
+              {
+                "type": "control",
+                "id-ref": "au-2"
+              }
+            ],
+            "remarks": "Structured immutable audit logging overlaps with SP 800-53 AU-2 event logging requirements."
+          }
+        ]
+      }
+    ]
+  }
+}

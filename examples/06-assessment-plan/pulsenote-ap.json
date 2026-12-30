@@ -1,0 +1,230 @@
+{
+  "assessment-plan": {
+    "uuid": "66666666-6666-4666-8666-666666666601",
+    "metadata": {
+      "title": "PulseNote Cloud API — Q1 Security Assessment Plan",
+      "last-modified": "2026-12-30T12:00:00Z",
+      "version": "1.0.0",
+      "oscal-version": "1.2.3",
+      "roles": [
+        {
+          "id": "assessor",
+          "title": "Lead Security Assessor"
+        },
+        {
+          "id": "system-owner",
+          "title": "System Owner"
+        }
+      ],
+      "parties": [
+        {
+          "uuid": "aaaa0002-1000-4000-8000-000000000002",
+          "type": "organization",
+          "name": "Independent Assurance Team"
+        }
+      ],
+      "responsible-parties": [
+        {
+          "role-id": "assessor",
+          "party-uuids": [
+            "aaaa0002-1000-4000-8000-000000000002"
+          ]
+        }
+      ]
+    },
+    "import-ssp": {
+      "href": "../05-ssp/pulsenote-ssp.json"
+    },
+    "local-definitions": {
+      "activities": [
+        {
+          "uuid": "eeee0001-1000-4000-8000-000000000001",
+          "title": "Examine OIDC and SCIM Access Configuration",
+          "description": "Inspect OIDC Identity Gateway configuration, MFA enforcement policy, and the most recent quarterly privileged access review record.",
+          "props": [
+            {
+              "name": "method",
+              "value": "EXAMINE"
+            }
+          ],
+          "related-controls": {
+            "control-selections": [
+              {
+                "include-controls": [
+                  {
+                    "control-id": "ac-2"
+                  }
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "uuid": "eeee0002-1000-4000-8000-000000000002",
+          "title": "Test Audit Log Generation and WORM Immutability",
+          "description": "Trigger a sample administrative role change in staging and verify the structured event lands in the WORM archive bucket over TLS 1.3.",
+          "props": [
+            {
+              "name": "method",
+              "value": "TEST"
+            }
+          ],
+          "related-controls": {
+            "control-selections": [
+              {
+                "include-controls": [
+                  {
+                    "control-id": "au-2"
+                  }
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "uuid": "eeee0003-1000-4000-8000-000000000003",
+          "title": "Examine Container Image Vulnerability Scan Reports",
+          "description": "Review nightly SBOM and CVE scan outputs for PulseNote API Runtime images against the 14-day critical / 30-day high patching SLA.",
+          "props": [
+            {
+              "name": "method",
+              "value": "EXAMINE"
+            }
+          ],
+          "related-controls": {
+            "control-selections": [
+              {
+                "include-controls": [
+                  {
+                    "control-id": "si-2"
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      ]
+    },
+    "reviewed-controls": {
+      "description": "Core controls in scope for the Q1 targeted security assessment.",
+      "control-selections": [
+        {
+          "description": "Selected SP 800-53 Rev 5 controls from PulseNote SSP.",
+          "include-controls": [
+            {
+              "control-id": "ac-2"
+            },
+            {
+              "control-id": "au-2"
+            },
+            {
+              "control-id": "si-2"
+            }
+          ]
+        }
+      ]
+    },
+    "assessment-subjects": [
+      {
+        "type": "component",
+        "description": "Production PulseNote components in scope for Q1 assessment.",
+        "include-subjects": [
+          {
+            "subject-uuid": "bbbb0001-1000-4000-8000-000000000001",
+            "type": "component"
+          },
+          {
+            "subject-uuid": "bbbb0002-1000-4000-8000-000000000002",
+            "type": "component"
+          },
+          {
+            "subject-uuid": "bbbb0003-1000-4000-8000-000000000003",
+            "type": "component"
+          }
+        ]
+      }
+    ],
+    "assessment-assets": {
+      "components": [
+        {
+          "uuid": "66666666-6666-4666-8666-666666666610",
+          "type": "software",
+          "title": "Container Vulnerability Scanner",
+          "description": "Automated SCA and container image CVE scanner used to verify SI-2.",
+          "status": {
+            "state": "operational"
+          }
+        }
+      ],
+      "assessment-platforms": [
+        {
+          "uuid": "66666666-6666-4666-8666-666666666611",
+          "title": "Assessor Evidence Workbench",
+          "uses-components": [
+            {
+              "component-uuid": "66666666-6666-4666-8666-666666666610"
+            }
+          ]
+        }
+      ]
+    },
+    "tasks": [
+      {
+        "uuid": "66666666-6666-4666-8666-666666666620",
+        "type": "action",
+        "title": "Execute Q1 Control Verification Activities",
+        "description": "Run the three defined examination and testing activities across the PulseNote production components.",
+        "timing": {
+          "within-date-range": {
+            "start": "2026-12-15T09:00:00Z",
+            "end": "2026-12-22T17:00:00Z"
+          }
+        },
+        "associated-activities": [
+          {
+            "activity-uuid": "eeee0001-1000-4000-8000-000000000001",
+            "subjects": [
+              {
+                "type": "component",
+                "include-subjects": [
+                  {
+                    "subject-uuid": "bbbb0001-1000-4000-8000-000000000001",
+                    "type": "component"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "activity-uuid": "eeee0002-1000-4000-8000-000000000002",
+            "subjects": [
+              {
+                "type": "component",
+                "include-subjects": [
+                  {
+                    "subject-uuid": "bbbb0002-1000-4000-8000-000000000002",
+                    "type": "component"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "activity-uuid": "eeee0003-1000-4000-8000-000000000003",
+            "subjects": [
+              {
+                "type": "component",
+                "include-subjects": [
+                  {
+                    "subject-uuid": "bbbb0003-1000-4000-8000-000000000003",
+                    "type": "component"
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  }
+}

@@ -1,0 +1,16 @@
+name: Example or doc request
+description: Suggest a new OSCAL example, template, or guide topic
+labels: ["enhancement"]
+body:
+  - type: textarea
+    id: request
+    attributes:
+      label: What would you like to see?
+      description: Describe the OSCAL model, workflow, or pitfall you want covered.
+    validations:
+      required: true
+  - type: textarea
+    id: context
+    attributes:
+      label: Use case / context
+      description: How would this help GRC practitioners or engineers?
