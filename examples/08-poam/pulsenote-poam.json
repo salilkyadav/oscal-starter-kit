@@ -55,7 +55,7 @@
         "uuid": "f0020001-1000-4000-8000-000000000001",
         "title": "Delayed Container Base Image Patching",
         "description": "PulseNote API Runtime base image exceeded the 30-day high-severity remediation window.",
-        "statement": "Automate weekly distroless base image rebuilds and add a CI merge gate blocking images with high CVEs older than 21 days.",
+        "statement": "Unpatched OS packages in production containers increase exposure to known vulnerabilities if an attacker reaches the runtime layer.",
         "status": "open",
         "deadline": "2027-01-31T23:59:59Z",
         "remediations": [
@@ -63,7 +63,7 @@
             "uuid": "88888888-8888-4888-8888-888888888820",
             "lifecycle": "planned",
             "title": "Automate Base Image Rebuilds and CI SLA Gate",
-            "description": "Enable scheduled Renovate/Dependabot base-image PRs, rebuild on distroless, and enforce a 21-day high-CVE policy check in CI.",
+            "description": "Automate weekly distroless base image rebuilds and add a CI merge gate blocking images with high CVEs older than 21 days. Enable scheduled Renovate/Dependabot base-image PRs, rebuild on distroless, and enforce a 21-day high-CVE policy check in CI.",
             "tasks": [
               {
                 "uuid": "88888888-8888-4888-8888-888888888821",

@@ -72,6 +72,18 @@ def apply_alters(control: dict[str, Any], alters: list[dict[str, Any]]) -> None:
                 control.setdefault("links", []).extend(copy.deepcopy(add["links"]))
 
 
+def resolve_back_matter_href(profile: dict[str, Any], fragment: str) -> str:
+    """Resolve a '#<resource-uuid>' profile import to the resource's first rlink href."""
+    resource_uuid = fragment[1:]
+    for resource in profile.get("back-matter", {}).get("resources", []):
+        if resource.get("uuid") == resource_uuid:
+            for rlink in resource.get("rlinks", []):
+                if rlink.get("href"):
+                    return rlink["href"]
+            raise ValueError(f"Back-matter resource '{fragment}' has no rlinks.")
+    raise ValueError(f"Profile import '{fragment}' does not match any back-matter resource UUID.")
+
+
 def resolve_profile(profile_path: Path) -> dict[str, Any]:
     raw = json.loads(profile_path.read_text(encoding="utf-8"))
     if "profile" not in raw:
@@ -88,6 +100,8 @@ def resolve_profile(profile_path: Path) -> dict[str, Any]:
     for imp in profile.get("imports", []):
         href = imp["href"]
         source_hrefs.append(href)
+        if href.startswith("#"):
+            href = resolve_back_matter_href(profile, href)
         if href.startswith(("http://", "https://")):
             raise ValueError(
                 f"Remote import '{href}' is not fetched by this offline demo resolver. "

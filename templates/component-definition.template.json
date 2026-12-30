@@ -13,7 +13,7 @@
           "name": "TODO: <Your Organization Name>"
         }
       ],
-      "remarks": "Starter template. Run 'python3 scripts/new_id.py --init-from templates/component-definition.template.json -o my-component.json' to regenerate all UUIDs and timestamps."
+      "remarks": "Starter template. Run '.venv/bin/python scripts/new_id.py --init-from templates/component-definition.template.json -o my-component.json' to regenerate all UUIDs and timestamps."
     },
     "components": [
       {

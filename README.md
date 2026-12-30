@@ -51,8 +51,8 @@ This resolves `examples/02-profile/custom-profile.json` against `examples/01-cat
 ### 4. Bootstrap your own SSP or Component Definition
 
 ```bash
-python3 scripts/new_id.py --init-from templates/ssp.template.json -o my-ssp.json
-python3 scripts/validate.py my-ssp.json
+.venv/bin/python scripts/new_id.py --init-from templates/ssp.template.json -o my-ssp.json
+.venv/bin/python scripts/validate.py my-ssp.json
 ```
 
 ---
@@ -116,8 +116,7 @@ oscal-starter-kit/
 │   ├── 03-how-layers-connect.md       # End-to-end PulseNote walkthrough & UUID map
 │   ├── 04-common-pitfalls.md          # Real-world schema & tooling traps to avoid
 │   ├── cheat-sheet.md                 # 1-page quick reference (roots, enums, commands)
-│   ├── trestle-quickstart.md          # Optional compliance-trestle workflow
-│   └── ci/                            # Ready-to-enable GitHub Actions CI workflow
+│   └── trestle-quickstart.md          # Optional compliance-trestle workflow
 ├── examples/                          # End-to-end PulseNote Cloud API examples (v1.2.3)
 │   ├── 01-catalog/                    # Custom catalog (JSON + YAML)
 │   ├── 02-profile/                    # SP 800-53 Rev 5 + custom profile & offline demo
@@ -143,11 +142,13 @@ oscal-starter-kit/
 - **Official OSCAL Content (SP 800-53 Rev 5, baselines):** <https://github.com/usnistgov/oscal-content> (referenced: [`v1.6.0`](https://github.com/usnistgov/oscal-content/releases/tag/v1.6.0))
 - **OSCAL CLI (Java / Metaschema validator & converter):** <https://github.com/metaschema-framework/oscal-cli>
 - **OSCAL Compass / compliance-trestle:** <https://github.com/oscal-compass/compliance-trestle>
-- **FedRAMP OSCAL Automation:** <https://github.com/GSA/fedramp-automation>
+- **FedRAMP Consolidated Rules for 2026:** <https://www.fedramp.gov/2026/> (the former `GSA/fedramp-automation` repository is no longer publicly available)
 
 ## Related Projects
 
 - [**`salilkyadav/iso27001-42001-crosswalk`**](https://github.com/salilkyadav/iso27001-42001-crosswalk) — Control-mapping helper bridging ISO/IEC 27001 and ISO/IEC 42001 (AI Management System) requirements.
+- [**`salilkyadav/nist-800-53-mapping-hub`**](https://github.com/salilkyadav/nist-800-53-mapping-hub) — Hub-and-spoke control mappings centered on NIST SP 800-53 Rev 5.
+- [**`salilkyadav/cbom-pqc-readiness`**](https://github.com/salilkyadav/cbom-pqc-readiness) — Cryptography Bill of Materials (CBOM) and post-quantum cryptography readiness tooling.
 
 ## Maintainer & Licensing
 

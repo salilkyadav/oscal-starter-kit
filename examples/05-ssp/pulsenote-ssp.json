@@ -245,6 +245,34 @@
               }
             }
           ]
+        },
+        {
+          "uuid": "55555555-5555-4555-8555-555555555526",
+          "control-id": "pn-ac-1",
+          "by-components": [
+            {
+              "component-uuid": "bbbb0001-1000-4000-8000-000000000001",
+              "uuid": "55555555-5555-4555-8555-555555555536",
+              "description": "All interactive access to PulseNote production services authenticates through the OIDC Identity Gateway with phishing-resistant WebAuthn MFA; local static passwords and shared interactive accounts are not used.",
+              "implementation-status": {
+                "state": "implemented"
+              }
+            }
+          ]
+        },
+        {
+          "uuid": "55555555-5555-4555-8555-555555555527",
+          "control-id": "pn-ac-2",
+          "by-components": [
+            {
+              "component-uuid": "bbbb0001-1000-4000-8000-000000000001",
+              "uuid": "55555555-5555-4555-8555-555555555537",
+              "description": "Privileged administrative role assignments are recertified every 90 days through the OIDC Identity Gateway, and unused privileges are revoked within 24 hours.",
+              "implementation-status": {
+                "state": "implemented"
+              }
+            }
+          ]
         }
       ]
     }

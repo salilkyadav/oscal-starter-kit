@@ -26,7 +26,7 @@
 
 ## Datatype Rules
 
-- **UUID (`uuid`):** RFC 4122 v4 or v5, lowercase hex: `xxxxxxxx-xxxx-4xxx-8xxx-xxxxxxxxxxxx`
+- **UUID (`uuid`):** RFC 4122 v4 or v5, hex (lowercase by convention): `xxxxxxxx-xxxx-4xxx-[89ab]xxx-xxxxxxxxxxxx`
 - **Timestamp:** RFC 3339 with timezone: `YYYY-MM-DDTHH:MM:SSZ`
 - **URI Reference (`href`):** Relative path (`../02-profile/pulsenote-profile.json`), URL (`https://...`), or back-matter fragment (`#<resource-uuid>`)
 - **Markup prose:** Supports CommonMark-style inline formatting and parameter insertion `{{ insert: param, <param-id> }}`
@@ -34,7 +34,7 @@
 ## Common Enum Values
 
 - **Party `type`:** `organization`, `person`
-- **Component `type`:** `this-system`, `software`, `service`, `hardware`, `policy`, `process`, `procedure`, `interconnection`, `validation`
+- **Component `type`:** `this-system`, `software`, `service`, `hardware`, `policy`, `process-procedure`, `interconnection`, `validation`
 - **Implementation status `state`:** `implemented`, `partial`, `planned`, `alternative`, `not-applicable`
 - **Assessment `methods`:** `EXAMINE`, `INTERVIEW`, `TEST`
 - **Finding target status `state`:** `satisfied`, `not-satisfied`
@@ -56,7 +56,7 @@ make fetch-schemas    # Re-download pinned OSCAL schemas from usnistgov/OSCAL
 ### Create a New SSP or Component Definition from a Template
 
 ```bash
-python3 scripts/new_id.py --init-from templates/ssp.template.json -o my-ssp.json
-python3 scripts/new_id.py --init-from templates/component-definition.template.json -o my-component.json
-python3 scripts/validate.py my-ssp.json my-component.json
+.venv/bin/python scripts/new_id.py --init-from templates/ssp.template.json -o my-ssp.json
+.venv/bin/python scripts/new_id.py --init-from templates/component-definition.template.json -o my-component.json
+.venv/bin/python scripts/validate.py my-ssp.json my-component.json
 ```

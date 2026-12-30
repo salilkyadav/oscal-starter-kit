@@ -123,17 +123,17 @@
                 "facets": [
                   {
                     "name": "likelihood",
-                    "system": "https://fedramp.gov/ns/oscal",
+                    "system": "http://fedramp.gov/ns/oscal",
                     "value": "low"
                   },
                   {
                     "name": "impact",
-                    "system": "https://fedramp.gov/ns/oscal",
+                    "system": "http://fedramp.gov/ns/oscal",
                     "value": "moderate"
                   },
                   {
                     "name": "risk",
-                    "system": "https://fedramp.gov/ns/oscal",
+                    "system": "http://fedramp.gov/ns/oscal",
                     "value": "moderate"
                   }
                 ],
